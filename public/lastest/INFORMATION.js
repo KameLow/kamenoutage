@@ -24,6 +24,14 @@ const INFORMATION_DESCRIPTION = [
 
 const INFORMATION = [
   {
+    id: "20261231_01",
+    date: "2026-12-31",
+    category: "FANBOX",
+    title: "12月が終わる…？",
+    url: "https://kamelow.fanbox.cc/posts/13200843",
+    site: "FANBOX"
+  },
+  {
     id: "20261130_01",
     date: "2026-11-30",
     category: "FANBOX",
