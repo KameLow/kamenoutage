@@ -449,7 +449,7 @@ const BOOKS = {
       event: "",
       price: 500,
       links: [
-        { label: "メロンブックス", url: "" }
+        { label: "メロンブックス", url: "https://www.melonbooks.co.jp/detail/detail.php?product_id=658788" }
       ],
       text: "声の子を食い荒らすと噂のAoiChang。\nバンドガール弦巻マキと宇宙人OИEにAoiChangの魔の手が迫る…！"
     },
@@ -464,7 +464,7 @@ const BOOKS = {
       event: "この声届け、月までも六",
       price: 500,
       links: [
-        { label: "メロンブックス", url: "" }
+        { label: "メロンブックス", url: "https://www.melonbooks.co.jp/detail/detail.php?product_id=658789" }
       ],
       text: "アルバイトの帰りに酔っ払いに絡まれていた女の子を助けた琴葉葵。\nどこか見覚えのあるその子は現役アイドル、音街ウナだった！"
     },
