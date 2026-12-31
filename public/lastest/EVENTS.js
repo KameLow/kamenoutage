@@ -82,7 +82,7 @@ const EVENTS = {
         { label: "イベント公式", url: "https://kowa-uta.com/6th/" },
         { label: "お品書き", url: "https://kamelow.com/events/oshinagaki/20260524_kowane6.jpg" }
       ],
-      newBooks: ["声の子達に劣情を催すな！"]
+      newBooks: ["声の子に劣情を催すな！"]
     },
     {
       name: "九州コミティア10",
@@ -145,7 +145,7 @@ const EVENTS = {
       newBooks: ["TheMSGM"]
     },
     {
-      name: "よかろいど福岡",
+      name: "よかろいど福岡2",
       date: "2025-03-09",
       place: "福岡県中小企業振興センター",
       space: "C-11",

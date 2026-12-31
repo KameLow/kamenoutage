@@ -33,8 +33,8 @@ const WORKS = {
     open: true,
     note: "現在、ご依頼を受け付けています。",
     links: [
-      { label: "Skeb", url: "https://skeb.jp/" },
-      { label: "pixivリクエスト", url: "https://www.pixiv.net/request" },
+      { label: "Skeb", url: "https://skeb.jp/@Kame_Low" },
+      { label: "pixivリクエスト", url: "https://www.pixiv.net/users/9861985/request" },
       { label: "直接のご依頼（Contact）", url: "contact.html" }
     ]
   },

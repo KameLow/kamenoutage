@@ -171,7 +171,7 @@ a:hover>.ext-mark{border-color:var(--accent);color:var(--accent)}
 .book-spec dd,.spec dd{margin:0}
 .book-cats{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
 .book-cats .g-tags{margin:0}
-.book-event{margin-left:1rem;color:var(--muted)}
+.book-event{display:inline-block;margin-left:1rem;color:var(--muted)}
 .shop-links{display:flex;flex-wrap:wrap;gap:.5rem}
 .shop-link,.pill-link{padding:.1rem .9rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem}
 .shop-link:hover,.pill-link:hover{background:var(--accent);color:var(--bg)}
