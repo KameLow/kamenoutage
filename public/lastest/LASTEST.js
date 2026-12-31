@@ -17,7 +17,7 @@ const LATEST = {
 
   /* ① ページと本人の紹介 */
   profile: {
-    name: "カメロー",
+    name: "",
     image: "images/lastest/icon.jpg",
     text: [
       "お疲れ様です！かめの宴のカメローです！",
