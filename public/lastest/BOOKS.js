@@ -41,7 +41,7 @@ const BOOKS = {
     },
     {
       id: 32,
-      title: "レプトラ！ZERO",
+      title: "れぷトラ！ZERO",
       cover: "images/books/20260823_れぷトラZERO.jpg",
       category: "オリジナル",
       tags: ["コミック", "メスガメ", "くぇ", "ヒモノ"],
