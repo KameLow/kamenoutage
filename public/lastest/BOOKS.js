@@ -324,7 +324,7 @@ const BOOKS = {
       category: "合成音声",
       tags: ["コミック", "鳴花ヒメ", "鳴花ミコト"],
       size: "B5 / 40P / モノクロ",
-      date: "20242-11-20",
+      date: "2022-11-20",
       event: "声音の宴",
       price: 500,
       links: [
