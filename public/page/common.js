@@ -4,21 +4,23 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const target = (u) => /^https?:\/\//.test(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
-
+ 
   /* ---------- ヘッダー・フッター（設定は lastest/SITE.js） ---------- */
   const header = document.getElementById("site-header");
   const footer = document.getElementById("site-footer");
   if (typeof SITE !== "undefined") {
-    const here = location.pathname.split("/").pop() || "index.html";
-    const isHere = (it) => it.href === here || (it.match || []).includes(here);
-
+    /* 公開後のURLは「/books」のように .html が付かないので、.html を外してから比べる */
+    const pageName = (s) => String(s || "").split("/").pop().replace(/\.html$/, "") || "index";
+    const here = pageName(location.pathname);
+    const isHere = (it) => [it.href, ...(it.match || [])].some((h) => h && !/^https?:/.test(h) && pageName(h) === here);
+ 
     const item = (it) => it.children
       ? `<li class="has-sub">
            <button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true">${esc(it.label)}</button>
            <ul class="sub">${it.children.map((c) => `<li><a href="${esc(c.url)}"${target(c.url)}>${esc(c.label)}</a></li>`).join("")}</ul>
          </li>`
       : `<li><a href="${esc(it.href)}"${isHere(it) ? ' aria-current="page"' : ""}${target(it.href)}>${esc(it.label)}</a></li>`;
-
+ 
     if (header) {
       header.innerHTML =
         `<a class="logo" href="index.html"><img src="${esc(SITE.logo)}" alt="${esc(SITE.name)} トップページへ"></a>
@@ -32,13 +34,13 @@
         `<small>${esc(SITE.copyright || "")}</small>`;
     }
   }
-
+ 
   /* ---------- メニューの開閉 ---------- */
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.getElementById("gnav");
   const sub = document.querySelector(".has-sub");
   const subBtn = sub ? sub.querySelector(".sub-toggle") : null;
-
+ 
   const closeMenu = () => {
     if (!toggle) return;
     nav.classList.remove("open");
@@ -49,7 +51,7 @@
     sub.classList.remove("open");
     subBtn.setAttribute("aria-expanded", "false");
   };
-
+ 
   if (toggle) {
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
@@ -64,7 +66,7 @@
     });
   }
   document.addEventListener("click", (ev) => { if (sub && !sub.contains(ev.target)) closeSub(); });
-
+ 
   /* ---------- 画像の拡大表示 ----------
      class="thumb-btn"（data-full / data-alt）をクリックで開き、
      右上の×・背景クリック・Escで閉じる */
@@ -80,7 +82,7 @@
   const boxClose = box.querySelector(".lightbox-close");
   const boxOpen = box.querySelector(".lightbox-open");   /* 「元画像を開く」（data-open があるときだけ表示） */
   let lastFocus = null;
-
+ 
   const closeBox = () => {
     box.hidden = true;
     boxImg.removeAttribute("src");
@@ -103,7 +105,7 @@
   });
   boxClose.addEventListener("click", closeBox);
   box.addEventListener("click", (ev) => { if (ev.target === box) closeBox(); });
-
+ 
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") {
       if (!box.hidden) closeBox();
@@ -116,7 +118,7 @@
       list[(i + (ev.shiftKey ? -1 : 1) + list.length) % list.length].focus();
     }
   });
-
+ 
   /* ---------- ページの先頭へ戻るボタン ---------- */
   const up = document.createElement("button");
   up.type = "button";
@@ -128,3 +130,4 @@
   window.addEventListener("scroll", () => { up.hidden = window.scrollY < 600; }, { passive: true });
   up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();
+ 

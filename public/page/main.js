@@ -6,7 +6,7 @@
   const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
   const cfg = LATEST.display || {};
   const none = `<p class="empty-msg">まだありません。</p>`;
-
+ 
   /* ① プロフィール */
   const p = LATEST.profile;
   $("profile").innerHTML =
@@ -17,11 +17,11 @@
        ${(p.links || []).length ? `<p class="profile-links">${p.links.map((l) =>
          `<a class="pill-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</p>` : ""}
      </div>`;
-
+ 
   /* ② 最新のお知らせ（Informationのデータから。形はInformationの一覧と同じ） */
   $("news").innerHTML = INFORMATION.slice().sort(byDateDesc).slice(0, cfg.news || 3)
     .map((p) => Parts.infoRow(p)).join("");
-
+ 
   /* ③ 最新の更新（Gallery・Books・Works の最新1件ずつ：サムネイル・タイトル・日付） */
   const g = GALLERY.items.slice().sort((a, b) => b.no - a.no)[0];
   const bk = BOOKS.items.slice().sort(byDateDesc)[0];
@@ -45,7 +45,7 @@
        <div class="latest-box">${c.html}</div>
        <p class="latest-link"><a href="${c.href}">${c.link} &rarr;</a></p>
      </div>`).join("");
-
+ 
   /* ④ 次回参加予定のイベント（Eventsのデータから。開催日・会場・スペースだけを表示） */
   const dateText = (e) => {
     if (!e.dateEnd || e.dateEnd === e.date) return Parts.dot(e.date);
@@ -74,11 +74,11 @@
          </article>`;
       }).join("")}</div>`
     : `<p class="empty-msg">現在、参加予定のイベントはありません。</p>`;
-
+ 
   /* ⑤ 最近のつぶやき（3つの表示方法。上にあるものが優先されます）
      1. cards … 自分で書いた文章を、サイトのデザインで表示（Xの表示制限の影響を受けないので確実です）
      2. posts … 特定のポストを、Xの埋め込みで表示
-     3. account のみ … Xのタイムライン埋め込み（Xの側の制限で、表示されないことがあります） */
+     3. account のみ … Xへのリンクボタンを出し、Xのタイムラインを読み込めたときだけ入れ替えて表示 */
   const tw = LATEST.twitter || {};
   const limit = Math.min(20, Math.max(1, parseInt(tw.limit, 10) || 3));   /* 表示するポスト数（1〜20） */
   const user = tw.account ? encodeURIComponent(tw.account) : "";
@@ -87,7 +87,7 @@
   const posts = (tw.posts || []).filter(Boolean).slice(0, limit);
   const moreLink = user
     ? `<p class="tweets-more"><a href="https://x.com/${user}" target="_blank" rel="noopener noreferrer">Xでもっと見る &rarr;</a></p>` : "";
-
+ 
   if (cards.length) {
     $("tweets").innerHTML =
       `<ul class="tweet-cards">${cards.map((c) => {
@@ -99,24 +99,39 @@
           : `<li><div class="tweet-card">${inner}</div></li>`;
       }).join("")}</ul>` + moreLink;
   } else if (user || posts.length) {
-    const body = posts.length
-      ? posts.map((u) =>
-          `<blockquote class="twitter-tweet" data-theme="dark" data-lang="ja" data-dnt="true"><a href="${esc(String(u).replace("://x.com/", "://twitter.com/"))}">ポストを見る</a></blockquote>`).join("")
-      : `<a class="twitter-timeline" data-theme="dark" data-lang="ja" data-chrome="nofooter" data-tweet-limit="${limit}" href="https://x.com/${user}">@${esc(tw.account)} のポストを読み込み中…</a>`;
-    $("tweets").innerHTML = body + moreLink;
-
+    const timeline = !posts.length;   /* true … account だけの表示方法 */
+    $("tweets").innerHTML = timeline
+      ? `<p id="tweets-link"><a class="pill-link" href="https://x.com/${user}" target="_blank" rel="noopener noreferrer">Xで @${esc(tw.account)} の最新ポストを見る &nearr;</a></p>
+         <div id="tweets-timeline" style="height:0;overflow:hidden;visibility:hidden"><a class="twitter-timeline" data-theme="dark" data-lang="ja" data-chrome="nofooter" data-tweet-limit="${limit}" href="https://x.com/${user}" tabindex="-1">@${esc(tw.account)}</a>${moreLink}</div>`
+      : posts.map((u) =>
+          `<blockquote class="twitter-tweet" data-theme="dark" data-lang="ja" data-dnt="true"><a href="${esc(String(u).replace("://x.com/", "://twitter.com/"))}">ポストを見る</a></blockquote>`).join("") + moreLink;
+ 
     const s = document.createElement("script");
     s.async = true;
     s.charset = "utf-8";
     s.src = "https://platform.twitter.com/widgets.js";
-    s.onerror = () => { $("tweets-note").hidden = false; };
+    if (!timeline) s.onerror = () => { $("tweets-note").hidden = false; };
     document.body.appendChild(s);
-
-    /* 10秒たっても表示されなければ、お知らせの文を出す */
-    setTimeout(() => {
-      if (!$("tweets").querySelector("iframe")) $("tweets-note").hidden = false;
-    }, 10000);
+ 
+    if (timeline) {
+      /* タイムラインに中身が入ったら（＝高さが出たら）、リンクボタンと入れ替える。30秒であきらめてボタンのまま */
+      let tries = 0;
+      const timer = setInterval(() => {
+        const frame = $("tweets-timeline").querySelector("iframe");
+        if (frame && frame.offsetHeight >= 300) {
+          $("tweets-timeline").removeAttribute("style");
+          $("tweets-link").hidden = true;
+          clearInterval(timer);
+        } else if (++tries >= 30) clearInterval(timer);
+      }, 1000);
+    } else {
+      /* 10秒たっても表示されなければ、お知らせの文を出す */
+      setTimeout(() => {
+        if (!$("tweets").querySelector("iframe")) $("tweets-note").hidden = false;
+      }, 10000);
+    }
   } else {
     $("tweets-section").hidden = true;
   }
 })();
+ 
