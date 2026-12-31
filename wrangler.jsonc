@@ -1,0 +1,8 @@
+{
+  // Cloudflare 用の設定ファイル（public フォルダの中身をサイトとして公開する）
+  "name": "kamenoutage",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public" },
+  "previews": {}
+}
