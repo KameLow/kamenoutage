@@ -19,7 +19,7 @@ const SITE = {
     { label: "Books", href: "books.html" },
     { label: "Works", href: "works.html" },
     { label: "Events", href: "events.html" },
-    { label: "Characters", href: "characters.html" },
+    { label: "Characters", href: "characters.html", match: ["ongaeshi.html"] },
     {
       label: "Shop",
       children: [

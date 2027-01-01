@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="「亀の恩返し」から始まる、恩返しシリーズの紹介ページです。">
+  <meta name="theme-color" content="#0e1d17">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="images/common/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="かめの宴">
+  <meta property="og:title" content="恩返しシリーズ | かめの宴">
+  <meta property="og:description" content="「亀の恩返し」から始まる、恩返しシリーズの紹介ページです。">
+  <meta property="og:image" content="https://kamelow.com/common/OGP.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="かめの宴 公式サイト">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://kamelow.com/common/OGP_square.png">
+  <meta name="twitter:image:alt" content="かめの宴 公式サイト">
+  <!-- ↑ https://example.com は、実際のサイトのアドレス（例：https://自分のドメイン）に書き換えてください（全ページ同じです）。
+       SNSの画像は、絶対アドレス（https:// から始まる形）でないと表示されません。
+       X：twitter:card が summary → 正方形の小さい画像（twitter:image = ogp-square.png）。
+          大きい横長の画像にしたいときは、twitter:card を summary_large_image に変え、twitter:image の2行を消します（og:image = ogp.png が使われます）。
+       X以外（LINE・Discordなど）：og:image の横長の画像（ogp.png）が使われます。
+       画像を差し替えたあと、SNSに古い画像が残る場合は、画像のアドレスの後ろに ?v=2 のように付けると更新されます -->
+  <title>恩返しシリーズ | かめの宴</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>document.write('<link rel="stylesheet" href="style.css?v='+Date.now()+'">')</script>
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <noscript><p class="noscript-msg">このサイトの表示には JavaScript が必要です。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+    <section class="block page-top" aria-labelledby="h-chars">
+      <h1 class="page-title" id="h-chars">Characters</h1>
+      <nav class="page-tabs" aria-label="Charactersのページ切り替え">
+        <a href="characters.html">キャラクター</a>
+        <a href="ongaeshi.html" aria-current="page">恩返しシリーズ</a>
+      </nav>
+      <h2 class="series-title" id="series-title"></h2>
+      <div class="gallery-desc" id="series-desc"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-relations">
+      <h2 id="h-relations">相関図</h2>
+      <div class="relations" id="relations" tabindex="0" role="region" aria-labelledby="h-relations"></div>
+      <div class="rel-bar">
+        <p class="fig-hint">ドラッグで移動、ボタンやピンチで拡大・縮小できます。</p>
+        <div class="rel-tools" id="rel-tools" role="group" aria-label="相関図の表示">
+          <button type="button" data-zoom="in" aria-label="拡大">＋</button>
+          <button type="button" data-zoom="out" aria-label="縮小">−</button>
+          <button type="button" data-zoom="fit" class="wide">全体</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-timeline">
+      <h2 id="h-timeline">年表</h2>
+      <div class="tl-scroll" tabindex="0" role="region" aria-labelledby="h-timeline">
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-series-books">
+      <h2 id="h-series-books">本の紹介</h2>
+      <ul class="book-list" id="series-books"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="page/boot.js?v=1" data-load="lastest/BOOKS.js lastest/CHARACTERS.js lastest/ONGAESHI.js lastest/SITE.js page/common.js page/parts.js page/ongaeshi-page.js"></script>
+</body>
+</html>

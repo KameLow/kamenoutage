@@ -23,6 +23,7 @@ illustrator-site/
 │   ├─ WORKS.js               依頼絵・お仕事の受付状況
 │   ├─ EVENTS.js              イベント（参加予定・終了は日付で自動に振り分け）
 │   ├─ CHARACTERS.js          キャラクター
+│   ├─ ONGAESHI.js            恩返しシリーズのページ（Charactersのタブ）
 │   └─ CONTACT.js             お問い合わせフォーム（FormspreeのURLなど）
 ├─ tools/                     ★ 公開しなくてよい作業用ファイル
 │   ├─ gallery.csv            イラストのデータ（Excel・スプレッドシートで編集）
